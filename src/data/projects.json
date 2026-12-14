@@ -18,18 +18,9 @@
     "featured": true
   },
   {
-    "id": 4,
-    "name": "Predictive Stochastic Modeling",
-    "description": "Adam Smith Award-winning research on financial market prediction using Bayesian Markov-Switching models",
-    "category": "ai-ml",
-    "language": "R",
-    "github": "https://github.com/matteoshafer/Predictive-Stochastic-Modeling-for-Financial-Markets-",
-    "featured": true
-  },
-  {
     "id": 5,
     "name": "Bayesian CNN",
-    "description": "Bayesian Convolutional Neural Network for CIFAR-10 image classification with uncertainty quantification",
+    "description": "Bayesian Convolutional Neural Network for CIFAR-10 image classification with uncertainty quantification. In collaboration with Jaden Fix.",
     "category": "ai-ml",
     "language": "Python",
     "github": "https://github.com/matteoshafer/Bayesian-Neural-Network-for-CIFAR-10-Image-Classification",
@@ -38,7 +29,7 @@
   {
     "id": 6,
     "name": "NLP Language Model",
-    "description": "N-Gram statistical language model for next-word prediction with smoothing techniques",
+    "description": "N-Gram statistical language model for next-word prediction with smoothing techniques. In collaboration with Jaden Fix.",
     "category": "ai-ml",
     "language": "Python",
     "github": "https://github.com/matteoshafer/NLP",
@@ -65,7 +56,7 @@
   {
     "id": 9,
     "name": "Solana Trading Tools",
-    "description": "Comprehensive Solana blockchain trading suite with automated bot, backtesting, and portfolio tracking",
+    "description": "Comprehensive Solana blockchain trading suite with automated bot, backtesting, and portfolio tracking. In collaboration with Jaden Fix.",
     "category": "trading",
     "language": "Python",
     "github": "https://github.com/matteoshafer/solanatools",
@@ -92,7 +83,7 @@
   {
     "id": 12,
     "name": "Kalshi Weather Trading",
-    "description": "Automated prediction market trading system on Kalshi using weather data and statistical models",
+    "description": "Automated prediction market trading system on Kalshi using weather data and statistical models. In collaboration with Jaden Fix.",
     "category": "trading",
     "language": "TypeScript",
     "github": "https://github.com/matteoshafer/kalshi-weather-trading",
