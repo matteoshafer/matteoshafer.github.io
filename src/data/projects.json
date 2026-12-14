@@ -18,24 +18,6 @@
     "featured": true
   },
   {
-    "id": 5,
-    "name": "Bayesian CNN",
-    "description": "Bayesian Convolutional Neural Network for CIFAR-10 image classification with uncertainty quantification. In collaboration with Jaden Fix.",
-    "category": "ai-ml",
-    "language": "Python",
-    "github": "https://github.com/matteoshafer/Bayesian-Neural-Network-for-CIFAR-10-Image-Classification",
-    "featured": true
-  },
-  {
-    "id": 6,
-    "name": "NLP Language Model",
-    "description": "N-Gram statistical language model for next-word prediction with smoothing techniques. In collaboration with Jaden Fix.",
-    "category": "ai-ml",
-    "language": "Python",
-    "github": "https://github.com/matteoshafer/NLP",
-    "featured": false
-  },
-  {
     "id": 7,
     "name": "Crypto Trading AI",
     "description": "Ensemble of 10 ML models that generates buy, sell, and hold signals for BTC and ETH, with walk-forward backtests",
@@ -79,15 +61,6 @@
     "language": "Python",
     "github": "https://github.com/matteoshafer/worldcup-betting-model",
     "featured": true
-  },
-  {
-    "id": 12,
-    "name": "Kalshi Weather Trading",
-    "description": "Automated prediction market trading system on Kalshi using weather data and statistical models. In collaboration with Jaden Fix.",
-    "category": "trading",
-    "language": "TypeScript",
-    "github": "https://github.com/matteoshafer/kalshi-weather-trading",
-    "featured": false
   },
   {
     "id": 13,

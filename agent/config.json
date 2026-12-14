@@ -2,16 +2,16 @@
   "owner": "matteoshafer",
   "baseline": "2026-12-14T05:48:37Z",
   "lockedRepos": [
-    "solanatools",
-    "Bayesian-Neural-Network-for-CIFAR-10-Image-Classification",
-    "NLP",
-    "kalshi-weather-trading"
+    "solanatools"
   ],
   "ignoredRepos": [
     "matteoshafer.github.io",
     "matteoshafer",
     "quarter_line",
     "cognito_systems",
-    "data-structures-algorithms-python"
+    "data-structures-algorithms-python",
+    "Bayesian-Neural-Network-for-CIFAR-10-Image-Classification",
+    "NLP",
+    "kalshi-weather-trading"
   ]
 }
