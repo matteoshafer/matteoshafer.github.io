@@ -18,15 +18,6 @@
     "featured": true
   },
   {
-    "id": 3,
-    "name": "Masters Thesis",
-    "description": "Integrating Deep Learning, Stochastic Modeling, and Physics-Based Methods for cryptocurrency market prediction",
-    "category": "ai-ml",
-    "language": "Python",
-    "github": "https://github.com/matteoshafer/masters_thesis",
-    "featured": true
-  },
-  {
     "id": 4,
     "name": "Predictive Stochastic Modeling",
     "description": "Adam Smith Award-winning research on financial market prediction using Bayesian Markov-Switching models",
