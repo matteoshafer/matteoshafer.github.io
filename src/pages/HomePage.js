@@ -6,6 +6,41 @@ import ProjectCard from "../components/ProjectCard";
 import { projects, categories, stats } from "../data/projects";
 import "./HomePage.css";
 
+// Shown first, in this order. Every other review follows, longest first.
+const FEATURED_REVIEWS = ["Jade", "Lisa Taylor", "Elizabeth L.", "Carmelo Maggio", "Hilda C."];
+const LONG_REVIEW_LENGTH = 450;
+
+function ReviewCard({ review }) {
+  const [expanded, setExpanded] = useState(false);
+  const isLong = review.text.length > LONG_REVIEW_LENGTH;
+
+  return (
+    <article className="review-card">
+      <div className="card-glow" />
+      <div className="review-header">
+        <div className="review-avatar" aria-hidden="true">{review.name[0]}</div>
+        <div>
+          <div className="review-name">{review.name}</div>
+          <div className="review-location">{review.location}</div>
+        </div>
+        <div className="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+      </div>
+      <p className={`review-text ${isLong && !expanded ? "clamped" : ""}`}>{review.text}</p>
+      {isLong && (
+        <button
+          type="button"
+          className="review-read-more"
+          onClick={() => setExpanded(!expanded)}
+          aria-expanded={expanded}
+          aria-label={`${expanded ? "Read less" : "Read more"} of ${review.name}'s review`}
+        >
+          {expanded ? "Read less" : "Read more"}
+        </button>
+      )}
+    </article>
+  );
+}
+
 function HomePage() {
   const [activeFilter, setActiveFilter] = useState("all");
   const [filteredProjects, setFilteredProjects] = useState(projects);
@@ -13,6 +48,7 @@ function HomePage() {
   const [typedText, setTypedText] = useState("");
   const [repoCount, setRepoCount] = useState(stats.repositories);
   const [showAllProjects, setShowAllProjects] = useState(false);
+  const [showAllReviews, setShowAllReviews] = useState(false);
   const PROJECTS_INITIAL_COUNT = 6;
   const languageCount = new Set(projects.map(p => p.language)).size;
 
@@ -31,7 +67,7 @@ function HomePage() {
     },
     {
       name: "Elizabeth L.",
-      location: "Carmel Valley Circle",
+      location: "Georgetown University",
       text: "Matteo helped my daughter go from a state of anxiety to excelling in the midterm exam of her college statistics class. He is patient and very helpful. I strongly recommend him if your child needs help."
     },
     {
@@ -46,12 +82,12 @@ function HomePage() {
     },
     {
       name: "Arson O.",
-      location: "Cal Poly SLO",
+      location: "Cal Poly SLO University",
       text: "Matteo was a great tutor for my second devision stat class. Such a positive guy that was a wealth of information. I recommend him to anyone at the collegiate academic level."
     },
     {
       name: "Jade",
-      location: "Cal Poly SLO",
+      location: "Cal Poly SLO University",
       text: "Matteo was an excellent tutor. Not only is he very knowledgeable and intelligent in math but he teaches the subjects in an understandable way. He works hard to break down barriers of confusion and articulates larger concepts into building block ideas. His ability to grow confidence in difficult subjects helped me feel more strongly about my work and led me to getting a 4 on my AP Calculus exam."
     },
     {
@@ -61,12 +97,12 @@ function HomePage() {
     },
     {
       name: "Ben Rosbach",
-      location: "Cal Poly SLO",
+      location: "Cal Poly SLO University",
       text: "Matteo helped me quite a bit during undergrad as a tutor for my Stats classes. He was very helpful and was able to help explain the coursework in a way that clicked for me. Definitely recommend taking advantage of his knowledge if you need help getting through those more technical classes!"
     },
     {
       name: "Carmelo Maggio",
-      location: "Cal Poly SLO",
+      location: "Cal Poly SLO University",
       text: "Matteo absolutely saved me in my statistics class. Because of several bad experiences, I had always been skeptical of online tutoring. However, I connected with Matteo out of desperation after being unable to find an in-person tutor, and he completely changed my perspective on what online tutoring can be. He consistently held me accountable for attending our sessions and made sure I truly understood each concept. Even when I tried to move on without fully understanding something, he recognized it and took the time to explain the problem in as many different ways as necessary until it finally clicked. I also really appreciated his honesty. Whenever he was unsure about a topic because he had not worked with it recently, he took the time to research it and make sure he fully understood it before explaining it to me, rather than giving me an answer he was not confident about. Matteo is patient, persistent, knowledgeable, and genuinely invested in his students' success. I would 100% work with him again and highly recommend him to anyone looking for a tutor or as a professional in any field. Thank you Matteo!!"
     },
     {
@@ -96,8 +132,14 @@ function HomePage() {
     }
   ];
 
-  // Longest reviews lead; new reviews can be added anywhere in the list above.
-  const sortedReviews = [...reviews].sort((a, b) => b.text.length - a.text.length);
+  const featuredRank = ({ name }) => {
+    const rank = FEATURED_REVIEWS.indexOf(name);
+    return rank === -1 ? FEATURED_REVIEWS.length : rank;
+  };
+  const sortedReviews = [...reviews].sort(
+    (a, b) => featuredRank(a) - featuredRank(b) || b.text.length - a.text.length
+  );
+  const visibleReviews = showAllReviews ? sortedReviews : sortedReviews.slice(0, FEATURED_REVIEWS.length);
 
   const fullText = "Building intelligent systems at the intersection of AI, finance, and data.";
 
@@ -394,20 +436,21 @@ function HomePage() {
           <h2 className="section-title">Tutoring &amp; Coaching Reviews</h2>
           <p className="section-subtitle">What students and families are saying</p>
           <div className="reviews-grid">
-            {sortedReviews.map((review) => (
-              <article key={`${review.name}-${review.location}`} className="review-card">
-                <div className="card-glow" />
-                <div className="review-header">
-                  <div className="review-avatar" aria-hidden="true">{review.name[0]}</div>
-                  <div>
-                    <div className="review-name">{review.name}</div>
-                    <div className="review-location">{review.location}</div>
-                  </div>
-                  <div className="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
-                </div>
-                <p className="review-text">{review.text}</p>
-              </article>
+            {visibleReviews.map((review) => (
+              <ReviewCard key={`${review.name}-${review.location}`} review={review} />
             ))}
+          </div>
+          <div className="view-more-container">
+            <motion.button
+              type="button"
+              className="view-more-btn"
+              onClick={() => setShowAllReviews(prev => !prev)}
+              aria-expanded={showAllReviews}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              {showAllReviews ? "Show Fewer Reviews" : `Show All ${reviews.length} Reviews`}
+            </motion.button>
           </div>
 
           <motion.form

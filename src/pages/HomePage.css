@@ -538,8 +538,7 @@
   text-align: center;
 }
 
-/* Longest review spans the full row, the next four sit two per row,
-   and the rest three per row. */
+/* Three per row, except the fourth and fifth featured reviews share a row. */
 .reviews-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
@@ -558,17 +557,20 @@
   position: relative;
 }
 
-.review-card:nth-child(-n + 5) {
+.review-card:nth-child(4),
+.review-card:nth-child(5) {
   grid-column: span 3;
-}
-
-.review-card:first-child {
-  grid-column: 1 / -1;
 }
 
 @media (max-width: 900px) {
   .review-card {
     grid-column: span 3;
+  }
+
+  /* Full-width first card, then pairs; a leftover last card fills its row. */
+  .review-card:first-child,
+  .review-card:last-child:nth-child(even) {
+    grid-column: 1 / -1;
   }
 }
 
@@ -577,8 +579,7 @@
     grid-template-columns: 1fr;
   }
 
-  .review-card,
-  .review-card:nth-child(-n + 5) {
+  .review-card:nth-child(n) {
     grid-column: 1 / -1;
   }
 }
@@ -636,6 +637,29 @@
   font-size: 0.9rem;
   line-height: 1.7;
   margin: 0;
+}
+
+.review-text.clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+}
+
+.review-read-more {
+  background: none;
+  border: none;
+  color: #63b3ed;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+  padding: 0.25rem 0;
+}
+
+.review-read-more:hover {
+  text-decoration: underline;
 }
 
 .review-stars {
