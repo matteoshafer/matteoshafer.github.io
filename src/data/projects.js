@@ -281,3 +281,14 @@ export const stats = {
   repositories: 37,
   categories: 4
 };
+
+// The homepage stat counts and About section tags both come from these lists.
+export const programmingLanguages = [
+  "Python", "TypeScript", "JavaScript", "Java", "Scala", "R", "Rust", "Solidity", "SQL"
+];
+
+export const spokenLanguages = [
+  { flag: "🇺🇸", name: "English" },
+  { flag: "🇮🇹", name: "Italian" },
+  { flag: "🇪🇸", name: "Spanish" }
+];

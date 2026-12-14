@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { useForm, ValidationError } from "@formspree/react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaGithub, FaLinkedin, FaEnvelope, FaCode, FaLayerGroup, FaChartLine } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaEnvelope, FaCode, FaLayerGroup, FaChartLine, FaGlobe } from "react-icons/fa";
 import ProjectCard from "../components/ProjectCard";
-import { projects, categories, stats } from "../data/projects";
+import { projects, categories, stats, programmingLanguages, spokenLanguages } from "../data/projects";
 import "./HomePage.css";
 
 // Shown first, in this order. Every other review follows, longest first.
@@ -50,7 +50,6 @@ function HomePage() {
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [showAllReviews, setShowAllReviews] = useState(false);
   const PROJECTS_INITIAL_COUNT = 6;
-  const languageCount = new Set(projects.map(p => p.language)).size;
 
   useEffect(() => {
     fetch("https://api.github.com/users/matteoshafer")
@@ -265,8 +264,13 @@ function HomePage() {
           </div>
           <div className="stat-card">
             <FaLayerGroup className="stat-icon" />
-            <span className="stat-number">{languageCount}</span>
-            <span className="stat-label">Languages</span>
+            <span className="stat-number">{programmingLanguages.length}</span>
+            <span className="stat-label">Programming Languages</span>
+          </div>
+          <div className="stat-card">
+            <FaGlobe className="stat-icon" />
+            <span className="stat-number">{spokenLanguages.length}</span>
+            <span className="stat-label">Spoken Languages</span>
           </div>
           <div className="stat-card">
             <FaChartLine className="stat-icon" />
@@ -361,10 +365,9 @@ function HomePage() {
             for complex real-world problems, with a focus on quantitative strategy and data-driven decision making.
           </p>
           <div className="skills-container">
-            <span className="skill-tag">Python</span>
-            <span className="skill-tag">R</span>
-            <span className="skill-tag">Java</span>
-            <span className="skill-tag">Scala</span>
+            {programmingLanguages.map((language) => (
+              <span key={language} className="skill-tag">{language}</span>
+            ))}
             <span className="skill-tag">Machine Learning</span>
             <span className="skill-tag">Deep Learning</span>
             <span className="skill-tag">Stochastic Modeling</span>
@@ -374,9 +377,9 @@ function HomePage() {
           <div className="languages-container">
             <span className="languages-label">Spoken Languages</span>
             <div className="language-tags">
-              <span className="language-tag">🇺🇸 English</span>
-              <span className="language-tag">🇮🇹 Italian</span>
-              <span className="language-tag">🇪🇸 Spanish</span>
+              {spokenLanguages.map(({ flag, name }) => (
+                <span key={name} className="language-tag">{flag} {name}</span>
+              ))}
             </div>
           </div>
         </motion.div>
