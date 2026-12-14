@@ -48,30 +48,32 @@ function ProjectCard({ project, index }) {
             <span className="language-name">{project.language}</span>
           </div>
           
-          <div className="card-links">
-            <motion.a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="card-link"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              title="View on GitHub"
-            >
-              <FaGithub />
-            </motion.a>
-            <motion.a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="card-link"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              title="Open Project"
-            >
-              <FaExternalLinkAlt />
-            </motion.a>
-          </div>
+          {project.github && (
+            <div className="card-links">
+              <motion.a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="card-link"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
+                title="View on GitHub"
+              >
+                <FaGithub />
+              </motion.a>
+              <motion.a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="card-link"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
+                title="Open Project"
+              >
+                <FaExternalLinkAlt />
+              </motion.a>
+            </div>
+          )}
         </div>
       </div>
     </motion.div>

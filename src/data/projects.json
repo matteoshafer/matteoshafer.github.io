@@ -1,0 +1,270 @@
+[
+  {
+    "id": 1,
+    "name": "Computer-Use Automation",
+    "description": "An LLM learns a task in a legacy web app once, then the run is compiled into a typed artifact that replays without a model, with guardrails and human handoff",
+    "category": "ai-ml",
+    "language": "Python",
+    "github": "https://github.com/matteoshafer/interface-ai-takehome",
+    "featured": true
+  },
+  {
+    "id": 2,
+    "name": "The Lion — Autonomous AI Influencer",
+    "description": "Claude-powered autonomous AI crypto influencer agent with personality across Twitter, Telegram, and Discord",
+    "category": "ai-ml",
+    "language": "Python",
+    "github": "https://github.com/matteoshafer/the_lion",
+    "featured": true
+  },
+  {
+    "id": 3,
+    "name": "Masters Thesis",
+    "description": "Integrating Deep Learning, Stochastic Modeling, and Physics-Based Methods for cryptocurrency market prediction",
+    "category": "ai-ml",
+    "language": "Python",
+    "github": "https://github.com/matteoshafer/masters_thesis",
+    "featured": true
+  },
+  {
+    "id": 4,
+    "name": "Predictive Stochastic Modeling",
+    "description": "Adam Smith Award-winning research on financial market prediction using Bayesian Markov-Switching models",
+    "category": "ai-ml",
+    "language": "R",
+    "github": "https://github.com/matteoshafer/Predictive-Stochastic-Modeling-for-Financial-Markets-",
+    "featured": true
+  },
+  {
+    "id": 5,
+    "name": "Bayesian CNN",
+    "description": "Bayesian Convolutional Neural Network for CIFAR-10 image classification with uncertainty quantification",
+    "category": "ai-ml",
+    "language": "Python",
+    "github": "https://github.com/matteoshafer/Bayesian-Neural-Network-for-CIFAR-10-Image-Classification",
+    "featured": true
+  },
+  {
+    "id": 6,
+    "name": "NLP Language Model",
+    "description": "N-Gram statistical language model for next-word prediction with smoothing techniques",
+    "category": "ai-ml",
+    "language": "Python",
+    "github": "https://github.com/matteoshafer/NLP",
+    "featured": false
+  },
+  {
+    "id": 7,
+    "name": "Crypto Trading AI",
+    "description": "Ensemble of 10 ML models that generates buy, sell, and hold signals for BTC and ETH, with walk-forward backtests",
+    "category": "ai-ml",
+    "language": "Python",
+    "github": "https://github.com/matteoshafer/cryptoTrading_fork",
+    "featured": false
+  },
+  {
+    "id": 8,
+    "name": "Knowledge & Discovery of Data",
+    "description": "Collection of ML models covering classification, clustering, and data exploration with summaries",
+    "category": "ai-ml",
+    "language": "Jupyter Notebook",
+    "github": "https://github.com/matteoshafer/knowledge-and-discovery-of-data-csc466",
+    "featured": false
+  },
+  {
+    "id": 9,
+    "name": "Solana Trading Tools",
+    "description": "Comprehensive Solana blockchain trading suite with automated bot, backtesting, and portfolio tracking",
+    "category": "trading",
+    "language": "Python",
+    "github": "https://github.com/matteoshafer/solanatools",
+    "featured": true
+  },
+  {
+    "id": 10,
+    "name": "Signal Scanner Bot",
+    "description": "Bullish/bearish signal scanner for crypto, stocks, and forex with real-time Telegram alerts",
+    "category": "trading",
+    "language": "Python",
+    "github": "https://github.com/matteoshafer/signal-scanner-bot",
+    "featured": true
+  },
+  {
+    "id": 11,
+    "name": "World Cup 2026 Betting Model",
+    "description": "Dixon-Coles Poisson regression model for the 2026 FIFA World Cup — generates match probabilities, over/under and BTTS predictions, and identifies value bets via quarter-Kelly staking",
+    "category": "trading",
+    "language": "Python",
+    "github": "https://github.com/matteoshafer/worldcup-betting-model",
+    "featured": true
+  },
+  {
+    "id": 12,
+    "name": "Kalshi Weather Trading",
+    "description": "Automated prediction market trading system on Kalshi using weather data and statistical models",
+    "category": "trading",
+    "language": "TypeScript",
+    "github": "https://github.com/matteoshafer/kalshi-weather-trading",
+    "featured": false
+  },
+  {
+    "id": 13,
+    "name": "Solana Weather Trading Bot",
+    "description": "Solana-based prediction market trading bot integrating weather data with Polymarket",
+    "category": "trading",
+    "language": "TypeScript",
+    "github": "https://github.com/matteoshafer/solana-weather-trading-bot-polymarket",
+    "featured": false
+  },
+  {
+    "id": 14,
+    "name": "Mindshare Quant",
+    "description": "Ranks stocks by abnormal social-media attention across Reddit, StockTwits, and Google Trends, then combines it with price trend to classify trades",
+    "category": "trading",
+    "language": "Python",
+    "github": "https://github.com/matteoshafer/mindshare-quant",
+    "featured": false
+  },
+  {
+    "id": 15,
+    "name": "Buffett Fear & Greed Index",
+    "description": "Homemade market fear and greed index that includes the Buffett Indicator, with daily alerts and a backtest",
+    "category": "trading",
+    "language": "Python",
+    "github": "https://github.com/matteoshafer/buffett-fear-greed",
+    "featured": false
+  },
+  {
+    "id": 16,
+    "name": "Options Delta Surface",
+    "description": "3D visualization of Black-Scholes call option delta across moneyness, time to expiry, and four volatility regimes",
+    "category": "trading",
+    "language": "Python",
+    "github": "https://github.com/matteoshafer/options-delta-chart",
+    "featured": false
+  },
+  {
+    "id": 17,
+    "name": "Franklin Templeton Research Competition",
+    "description": "Long thesis on $DUPE written for the Franklin Templeton research competition at the MBC conference",
+    "category": "trading",
+    "language": "PDF",
+    "github": "https://github.com/matteoshafer/Franklin-Templeton-Research-Competition",
+    "featured": false
+  },
+  {
+    "id": 18,
+    "name": "Monte Carlo Stock Simulator",
+    "description": "Monte Carlo simulation engine for stock price forecasting and risk analysis",
+    "category": "trading",
+    "language": "Python",
+    "github": "https://github.com/matteoshafer/monte-carlo-stock-simulator",
+    "featured": false
+  },
+  {
+    "id": 19,
+    "name": "Trading Bot Watcher",
+    "description": "Paper-trading bot that buys and sells Bitcoin based on keywords in Watcher Guru news signals",
+    "category": "trading",
+    "language": "Python",
+    "github": "https://github.com/matteoshafer/tradingbotwatcher-guru",
+    "featured": false
+  },
+  {
+    "id": 20,
+    "name": "544 Notebooks",
+    "description": "ECON 544 course notebooks by Eduardo Zambrano, covering Monte Carlo methods, forecast evaluation, and portfolio optimization",
+    "category": "data-science",
+    "language": "Jupyter Notebook",
+    "github": "https://github.com/matteoshafer/544_Notebooks_Matteo",
+    "featured": false
+  },
+  {
+    "id": 21,
+    "name": "Stats XY",
+    "description": "Practice datasets from my early data exploration work, including an obesity survey dataset",
+    "category": "data-science",
+    "language": "CSV",
+    "github": "https://github.com/matteoshafer/statsxy",
+    "featured": false
+  },
+  {
+    "id": 22,
+    "name": "Tableau Workbooks",
+    "description": "Interactive data visualization dashboards for business intelligence",
+    "category": "data-science",
+    "language": "Tableau",
+    "github": "https://github.com/matteoshafer/some-tableau-stuff",
+    "featured": false
+  },
+  {
+    "id": 23,
+    "name": "OrbitAgents",
+    "description": "Full-stack search and analytics dashboard for large datasets",
+    "category": "software-dev",
+    "language": "TypeScript",
+    "github": "https://github.com/matteoshafer/OrbitAgents",
+    "featured": true
+  },
+  {
+    "id": 24,
+    "name": "MyVisa.ai",
+    "description": "AI-powered DACA renewal guidance platform — waitlist landing page and intake flow",
+    "category": "software-dev",
+    "language": "HTML",
+    "featured": false
+  },
+  {
+    "id": 25,
+    "name": "Gains — Wellness Social App",
+    "description": "Social platform for sharing workouts, meals, and motivation, with a Next.js web app and an Expo React Native mobile app",
+    "category": "software-dev",
+    "language": "TypeScript",
+    "github": "https://github.com/matteoshafer/lion_social",
+    "featured": false
+  },
+  {
+    "id": 26,
+    "name": "Job Application Agent",
+    "description": "Automated job-application scraper that parses postings from any URL and logs structured data to Google Sheets via the Sheets API",
+    "category": "software-dev",
+    "language": "Python",
+    "featured": false
+  },
+  {
+    "id": 27,
+    "name": "Scala Work",
+    "description": "Functional programming projects featuring Scala's type system and collections API",
+    "category": "software-dev",
+    "language": "Scala",
+    "github": "https://github.com/matteoshafer/scala-work",
+    "featured": false
+  },
+  {
+    "id": 28,
+    "name": "Java Hadoop",
+    "description": "Big data processing with Hadoop MapReduce framework",
+    "category": "software-dev",
+    "language": "Java",
+    "github": "https://github.com/matteoshafer/java-hadoop",
+    "featured": false
+  },
+  {
+    "id": 29,
+    "name": "Run Forest Man Run",
+    "description": "Java-based interactive game with dynamic movement mechanics",
+    "category": "software-dev",
+    "language": "Java",
+    "github": "https://github.com/matteoshafer/Run-Forest-Man-Run",
+    "featured": false
+  },
+  {
+    "id": 30,
+    "name": "Big Number Calculator",
+    "description": "Java class project: an arbitrary-precision calculator that evaluates expressions read from a file",
+    "category": "software-dev",
+    "language": "Java",
+    "github": "https://github.com/matteoshafer/Humer",
+    "featured": false
+  }
+]
