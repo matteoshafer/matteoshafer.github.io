@@ -11,8 +11,6 @@ function HomePage() {
   const [filteredProjects, setFilteredProjects] = useState(projects);
   const [reviewState, handleReviewSubmit] = useForm("mbdvykrj");
   const [typedText, setTypedText] = useState("");
-  const [currentReview, setCurrentReview] = useState(0);
-  const [slideDirection, setSlideDirection] = useState(0);
   const [repoCount, setRepoCount] = useState(stats.repositories);
   const [showAllProjects, setShowAllProjects] = useState(false);
   const PROJECTS_INITIAL_COUNT = 6;
@@ -98,16 +96,9 @@ function HomePage() {
     }
   ];
 
-  const slideVariants = {
-    enter: (dir) => ({ x: dir > 0 ? 350 : -350, opacity: 0 }),
-    center: { x: 0, opacity: 1 },
-    exit: (dir) => ({ x: dir > 0 ? -350 : 350, opacity: 0 }),
-  };
+  // Longest reviews lead; new reviews can be added anywhere in the list above.
+  const sortedReviews = [...reviews].sort((a, b) => b.text.length - a.text.length);
 
-  const paginate = (dir) => {
-    setSlideDirection(dir);
-    setCurrentReview((prev) => (prev + dir + reviews.length) % reviews.length);
-  };
   const fullText = "Building intelligent systems at the intersection of AI, finance, and data.";
 
   useEffect(() => {
@@ -402,52 +393,20 @@ function HomePage() {
         >
           <h2 className="section-title">Tutoring &amp; Coaching Reviews</h2>
           <p className="section-subtitle">What students and families are saying</p>
-          <div className="reviews-carousel">
-            <button className="carousel-btn carousel-prev" onClick={() => paginate(-1)} aria-label="Previous review">&#8249;</button>
-            <div className="carousel-track">
-              <AnimatePresence custom={slideDirection} mode="wait">
-                <motion.div
-                  key={currentReview}
-                  custom={slideDirection}
-                  variants={slideVariants}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  transition={{ duration: 0.35, ease: "easeInOut" }}
-                  drag="x"
-                  dragConstraints={{ left: 0, right: 0 }}
-                  dragElastic={0.1}
-                  onDragEnd={(_, { offset }) => {
-                    if (offset.x < -60) paginate(1);
-                    else if (offset.x > 60) paginate(-1);
-                  }}
-                  className="review-card"
-                >
-                  <div className="card-glow" />
-                  <div className="review-card-content">
-                    <div className="review-header">
-                      <div className="review-avatar">{reviews[currentReview].name[0]}</div>
-                      <div>
-                        <div className="review-name">{reviews[currentReview].name}</div>
-                        <div className="review-location">{reviews[currentReview].location}</div>
-                      </div>
-                    </div>
-                    <p className="review-text">{reviews[currentReview].text}</p>
-                    <div className="review-stars">{"★★★★★"}</div>
+          <div className="reviews-grid">
+            {sortedReviews.map((review) => (
+              <article key={`${review.name}-${review.location}`} className="review-card">
+                <div className="card-glow" />
+                <div className="review-header">
+                  <div className="review-avatar" aria-hidden="true">{review.name[0]}</div>
+                  <div>
+                    <div className="review-name">{review.name}</div>
+                    <div className="review-location">{review.location}</div>
                   </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-            <button className="carousel-btn carousel-next" onClick={() => paginate(1)} aria-label="Next review">&#8250;</button>
-          </div>
-          <div className="carousel-dots">
-            {reviews.map((_, i) => (
-              <button
-                key={i}
-                className={`dot ${i === currentReview ? "active" : ""}`}
-                onClick={() => { setSlideDirection(i > currentReview ? 1 : -1); setCurrentReview(i); }}
-                aria-label={`Review ${i + 1}`}
-              />
+                  <div className="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+                </div>
+                <p className="review-text">{review.text}</p>
+              </article>
             ))}
           </div>
 

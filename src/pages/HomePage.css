@@ -538,81 +538,49 @@
   text-align: center;
 }
 
-.reviews-carousel {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
+/* Longest review spans the full row, the next four sit two per row,
+   and the rest three per row. */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.25rem;
   margin-top: 3rem;
-}
-
-.carousel-track {
-  flex: 1;
-  overflow: hidden;
-  position: relative;
-  min-height: 220px;
-  display: flex;
-  align-items: center;
-}
-
-.carousel-btn {
-  background: rgba(22, 27, 34, 0.8);
-  border: 1px solid rgba(99, 179, 237, 0.25);
-  border-radius: 50%;
-  color: #63b3ed;
-  cursor: pointer;
-  font-size: 2rem;
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: all 0.2s ease;
-  line-height: 1;
-}
-
-.carousel-btn:hover {
-  background: rgba(99, 179, 237, 0.15);
-  border-color: #63b3ed;
-}
-
-.carousel-dots {
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: 1.25rem;
-}
-
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  border: none;
-  background: rgba(99, 179, 237, 0.25);
-  cursor: pointer;
-  padding: 0;
-  transition: all 0.2s ease;
-}
-
-.dot.active {
-  background: #63b3ed;
-  width: 24px;
-  border-radius: 4px;
+  text-align: left;
 }
 
 .review-card {
+  grid-column: span 2;
   background: rgba(20, 30, 48, 0.8);
   border: 1px solid rgba(99, 179, 237, 0.15);
   border-radius: 16px;
   overflow: hidden;
+  padding: 1.5rem;
   position: relative;
-  width: 100%;
-  cursor: grab;
-  user-select: none;
 }
 
-.review-card:active {
-  cursor: grabbing;
+.review-card:nth-child(-n + 5) {
+  grid-column: span 3;
+}
+
+.review-card:first-child {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+  .review-card {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 640px) {
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .review-card,
+  .review-card:nth-child(-n + 5) {
+    grid-column: 1 / -1;
+  }
 }
 
 .review-card .card-glow {
@@ -628,10 +596,6 @@
 
 .review-card:hover .card-glow {
   opacity: 1;
-}
-
-.review-card-content {
-  padding: 1.5rem;
 }
 
 .review-header {
@@ -671,10 +635,12 @@
   color: #a0aec0;
   font-size: 0.9rem;
   line-height: 1.7;
-  margin: 0 0 1rem;
+  margin: 0;
 }
 
 .review-stars {
+  align-self: flex-start;
+  margin-left: auto;
   color: #4fd1c5;
   font-size: 0.85rem;
   display: flex;
